@@ -67,3 +67,4 @@ export const workerConfig: WorkerConfig = {
     },
   ],
 };
+// Shadow deploy: demo monitors only.
