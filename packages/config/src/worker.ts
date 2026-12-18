@@ -8,6 +8,15 @@ export const workerConfig: WorkerConfig = {
    */
   monitors: [
     {
+      id: 'demo_prueba_fallo',
+      name: 'Wabi silencio (ejemplo)',
+      method: 'HEARTBEAT',
+      periodSeconds: 300,
+      graceSeconds: 300,
+      private: true,
+      reminderEveryChecks: 60,
+    },
+    {
       id: 'demo_example',
       name: 'Example Domain',
       method: 'GET',
