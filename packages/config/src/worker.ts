@@ -65,18 +65,5 @@ export const workerConfig: WorkerConfig = {
       timeout: 10000,
       link: false,
     },
-    {
-      // Ejemplo en sombra para probar la alerta de Telegram: falla a propósito (404).
-      id: 'demo_prueba_fallo',
-      name: 'Demo prueba fallo (ejemplo)',
-      method: 'GET',
-      target: 'https://example.com/prueba-fallo-flarewatch-404',
-      expectedCodes: [200],
-      timeout: 10000,
-      checkEveryMinutes: 1,
-      downAfterChecks: 1,
-      private: true,
-      link: false,
-    },
   ],
 };
