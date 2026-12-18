@@ -12,7 +12,7 @@ export const workerConfig: WorkerConfig = {
       name: 'Wabi silencio (ejemplo)',
       method: 'HEARTBEAT',
       periodSeconds: 300,
-      graceSeconds: 300,
+      graceSeconds: 900,
       private: true,
       reminderEveryChecks: 60,
     },
