@@ -11,7 +11,7 @@ export const workerConfig: WorkerConfig = {
       id: 'demo_prueba_fallo',
       name: 'Wabi silencio (ejemplo)',
       method: 'HEARTBEAT',
-      periodSeconds: 300,
+      periodSeconds: 1800,
       graceSeconds: 900,
       private: true,
       reminderEveryChecks: 60,
