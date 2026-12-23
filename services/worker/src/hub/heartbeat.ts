@@ -53,7 +53,7 @@ export function evaluateHeartbeat(
     ) + monitor.graceSeconds;
   const overdue = (): Evaluation => ({
     result: failure(
-      `No heartbeat since ${formatUtcShort((lastSuccess ?? lastStart)!)} (expected by ${formatUtcShort(deadline)})`,
+      `Sin señal desde ${formatUtcShort((lastSuccess ?? lastStart)!)} UTC (esperada antes de ${formatUtcShort(deadline)} UTC)`,
     ),
     heartbeat: withStatus(signal, 'down', deadline),
   });

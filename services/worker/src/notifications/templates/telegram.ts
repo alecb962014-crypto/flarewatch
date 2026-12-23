@@ -4,21 +4,21 @@ import { alsoDownList, escapeMarkup, jsonOutput, reminderNote, statusText } from
 export function telegramTemplate(ctx: TemplateContext): TemplateOutput {
   const up = ctx.kind === 'recovered';
   const emoji = up ? '✅' : '🔴';
-  const status = escapeHtml(statusText(ctx));
+  const status = escapeHtml(statusText(ctx).replace('Still down','Sigue caído').replace('Down','Caído').replace('Operational','En servicio').replace('Degraded','Degradado').replace('Summary','Resumen'));
 
   const lines: string[] = [
     `${emoji} <b>${escapeHtml(ctx.monitorName)}</b>${reminderNote(ctx)}`,
     '',
-    `<b>Status:</b> ${status}`,
-    `<b>Duration:</b> ${ctx.downtimeMinutes} minutes`,
+    `<b>Estado:</b> ${status}`,
+    `<b>Duración:</b> ${ctx.downtimeMinutes} minutos`,
   ];
 
   if (!up && ctx.reason) {
-    lines.push(`<b>Reason:</b> ${escapeHtml(ctx.reason)}`);
+    lines.push(`<b>Motivo:</b> ${escapeHtml(ctx.reason)}`);
   }
 
   const alsoDown = alsoDownList(ctx);
-  if (alsoDown) lines.push(`<b>Also down:</b> ${escapeHtml(alsoDown)}`);
+  if (alsoDown) lines.push(`<b>También caídos:</b> ${escapeHtml(alsoDown)}`);
 
   if (ctx.targetUrl) lines.push('', `<code>${escapeHtml(ctx.targetUrl)}</code>`);
   lines.push(`<i>${ctx.timestamp}</i>`);

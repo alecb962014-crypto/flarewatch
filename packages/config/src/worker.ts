@@ -9,7 +9,7 @@ export const workerConfig: WorkerConfig = {
   monitors: [
     {
       id: 'demo_prueba_fallo',
-      name: 'Wabi silencio (ejemplo)',
+      name: 'Silencio de Wabi',
       method: 'HEARTBEAT',
       periodSeconds: 1800,
       graceSeconds: 900,
